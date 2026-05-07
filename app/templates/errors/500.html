@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block title %}Server Error | {{ site_profile.name }}{% endblock %}
+
+{% block content %}
+  <section class="content-card text-center py-5">
+    <span class="eyebrow">500</span>
+    <h1 class="display-5 fw-bold mt-3">Something went wrong on the server.</h1>
+    <p class="lead text-secondary mt-3">The issue has been handled gracefully. Please refresh or try again later.</p>
+    <a href="{{ url_for('main.home') }}" class="btn btn-brand mt-3">Back to home</a>
+  </section>
+{% endblock %}

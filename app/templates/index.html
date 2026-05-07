@@ -1,0 +1,151 @@
+{% extends 'base.html' %}
+
+{% block title %}Home | {{ site_profile.name }}{% endblock %}
+
+{% block content %}
+  <section class="hero-card reveal rounded-5 overflow-hidden mb-5" data-reveal="fade-up">
+    <div class="hero-orb hero-orb-one" data-parallax-speed="0.18"></div>
+    <div class="hero-orb hero-orb-two" data-parallax-speed="0.1"></div>
+    <div class="hero-orb hero-orb-three" data-parallax-speed="0.24"></div>
+    <div class="row g-0 align-items-center">
+      <div class="col-lg-7">
+        <div class="p-4 p-lg-5 hero-copy" data-parallax-speed="0.06">
+          <span class="eyebrow">Software engineering portfolio</span>
+          <h1 class="display-4 fw-bold mt-3 mb-3">{{ profile.name }}</h1>
+          <p class="hero-role mb-3">{{ profile.title }}</p>
+          <p class="lead text-secondary mb-4">{{ profile.headline }}</p>
+          <p class="availability-note mb-4">{{ profile.availability }}</p>
+          <div class="d-flex flex-wrap gap-3 mb-4">
+            <a class="btn btn-brand" href="{{ url_for('main.projects') }}">View projects</a>
+            <a class="btn btn-outline-dark" href="{{ url_for('main.resume') }}">Open resume page</a>
+            <a class="btn btn-outline-dark" href="{{ url_for('static', filename='docs/hafzan-ahamed-resume.pdf') }}" target="_blank" rel="noreferrer">Download CV</a>
+          </div>
+          <div class="row row-cols-1 row-cols-sm-3 g-3">
+            <div class="col">
+              <div class="stat-card">
+                <div class="stat-value">2023 - 2027</div>
+                <div class="stat-label">BSc (Hons) IT at SLIIT</div>
+              </div>
+            </div>
+            <div class="col">
+              <div class="stat-card">
+                <div class="stat-value">AI + Full-Stack</div>
+                <div class="stat-label">Current technical direction</div>
+              </div>
+            </div>
+            <div class="col">
+              <div class="stat-card">
+                <div class="stat-value">Immediate</div>
+                <div class="stat-label">Available to start</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <div class="hero-visual p-4 p-lg-5" data-parallax-speed="0.14">
+          <div class="hero-photo-wrap">
+            <div class="hero-floating-badge badge-api">AI + ML</div>
+            <div class="hero-floating-badge badge-db">Full-Stack Delivery</div>
+            <img
+              src="{{ url_for('static', filename='images/profile-photo.svg') }}"
+              alt="Profile illustration for Hafzan Ahamed"
+              class="img-fluid hero-photo"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="row g-4 mb-5">
+    <div class="col-lg-8">
+      <div class="content-card reveal h-100" data-reveal="fade-up">
+        <span class="eyebrow">Who I am</span>
+        <h2 class="section-title mt-3">Software engineer focused on intelligent systems and practical product delivery.</h2>
+        <p class="section-copy mt-3">{{ profile.summary }}</p>
+        <div class="d-flex flex-wrap gap-2 mt-4">
+          {% for item in profile.skills.programming[:4] %}
+            <span class="skill-chip">{{ item }}</span>
+          {% endfor %}
+          {% for item in profile.skills.ai_ml[:4] %}
+            <span class="skill-chip">{{ item }}</span>
+          {% endfor %}
+          {% for item in profile.skills.cloud[:2] %}
+            <span class="skill-chip skill-chip-alt">{{ item }}</span>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div class="content-card reveal h-100" data-reveal="fade-up" data-reveal-delay="120">
+        <span class="eyebrow">Current role</span>
+        <h2 class="section-title mt-3">{{ profile.experience[0].title }} at {{ profile.experience[0].company }}</h2>
+        <p class="section-copy mt-3">{{ profile.experience[0].description }}</p>
+        {% if profile.experience[0].repository %}
+          <a href="{{ profile.experience[0].repository }}" target="_blank" rel="noreferrer" class="btn btn-outline-dark btn-sm mt-3">Internship repository</a>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+
+  <section class="mb-5">
+    <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end gap-3 mb-4">
+      <div>
+        <span class="eyebrow">Featured projects</span>
+        <h2 class="section-title mt-3">Campus platforms, applied AI work, and practical software engineering projects.</h2>
+      </div>
+      <a href="{{ url_for('main.projects') }}" class="btn btn-outline-dark">See all projects</a>
+    </div>
+
+    <div class="row g-4">
+      {% for project in featured_projects %}
+        <div class="col-lg-6">
+          <article
+            class="project-card reveal h-100"
+            data-reveal="fade-up"
+            data-reveal-delay="{{ loop.index0 * 90 }}"
+            data-tooltip="This project is synced from the current resume content and exposed through the portfolio API."
+          >
+            <div class="d-flex justify-content-between align-items-start gap-3 mb-3">
+              <div>
+                <span class="project-type">{{ project.project_type }}</span>
+                <h3 class="h4 mt-2 mb-0">{{ project.title }}</h3>
+              </div>
+            </div>
+            <p class="text-secondary mb-4">{{ project.short_description }}</p>
+            <div class="d-flex flex-wrap gap-2 mb-4">
+              {% for tech in project.stack_items() %}
+                <span class="skill-chip">{{ tech }}</span>
+              {% endfor %}
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+              <a href="{{ url_for('main.project_detail', project_id=project.id) }}" class="btn btn-sm btn-brand">View details</a>
+              {% if project.github_url %}
+                <a href="{{ project.github_url }}" target="_blank" rel="noreferrer" class="btn btn-sm btn-outline-dark">GitHub</a>
+              {% endif %}
+              {% if project.live_url %}
+                <a href="{{ project.live_url }}" target="_blank" rel="noreferrer" class="btn btn-sm btn-outline-dark">Live demo</a>
+              {% endif %}
+            </div>
+          </article>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="content-card reveal" data-reveal="fade-up">
+    <div class="row g-4 align-items-center">
+      <div class="col-lg-8">
+        <span class="eyebrow">API endpoint</span>
+        <h2 class="section-title mt-3">This site exposes project data through a JSON API.</h2>
+        <p class="section-copy mt-3">
+          The <code>/api/projects</code> endpoint is powered by Flask Blueprints and SQLAlchemy, returning the same live project data rendered across the site.
+        </p>
+      </div>
+      <div class="col-lg-4 text-lg-end">
+        <a href="{{ url_for('api.projects') }}" class="btn btn-brand">Open /api/projects</a>
+      </div>
+    </div>
+  </section>
+{% endblock %}

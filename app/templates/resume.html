@@ -1,0 +1,142 @@
+{% extends 'base.html' %}
+
+{% block title %}Resume | {{ site_profile.name }}{% endblock %}
+
+{% block content %}
+  <section class="page-header reveal mb-5" data-reveal="fade-up">
+    <span class="eyebrow">Resume</span>
+    <h1 class="display-5 fw-bold mt-3">A recruiter-friendly view of my education, experience, technical depth, and project work.</h1>
+    <p class="lead text-secondary mt-3">
+      This page complements the downloadable PDF with direct links to project details, repositories, and current contact information.
+    </p>
+    <div class="d-flex flex-wrap gap-3 mt-4">
+      <a href="{{ url_for('static', filename='docs/hafzan-ahamed-resume.pdf') }}" target="_blank" rel="noreferrer" class="btn btn-brand">Download PDF Resume</a>
+      <a href="{{ url_for('main.contact') }}" class="btn btn-outline-dark">Contact me</a>
+    </div>
+  </section>
+
+  <section class="row g-4 mb-4">
+    <div class="col-lg-8">
+      <div class="content-card reveal h-100" data-reveal="fade-up">
+        <span class="eyebrow">Summary</span>
+        <h2 class="section-title mt-3">{{ profile.title }}</h2>
+        <p class="section-copy mt-3">{{ profile.summary }}</p>
+        <p class="availability-note mt-4 mb-0">{{ profile.availability }}</p>
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div class="content-card reveal h-100" data-reveal="fade-up" data-reveal-delay="100">
+        <h2 class="section-title">Core focus</h2>
+        <div class="d-flex flex-wrap gap-2 mt-4">
+          {% for item in profile.skills.programming[:3] %}
+            <span class="skill-chip">{{ item }}</span>
+          {% endfor %}
+          {% for item in profile.skills.ai_ml[:3] %}
+            <span class="skill-chip">{{ item }}</span>
+          {% endfor %}
+          {% for item in profile.skills.backend[:3] %}
+            <span class="skill-chip skill-chip-alt">{{ item }}</span>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="row g-4 mb-4">
+    <div class="col-lg-6">
+      <div class="content-card reveal h-100" data-reveal="fade-up">
+        <h2 class="section-title">Education</h2>
+        <div class="timeline-entry mt-4">
+          <h3 class="h5 mb-1">{{ profile.education.institution }}</h3>
+          <p class="mb-1">{{ profile.education.degree }}</p>
+          <p class="text-secondary mb-0">{{ profile.education.period }}</p>
+          <p class="text-secondary mt-3 mb-2">Relevant coursework</p>
+          <div class="d-flex flex-wrap gap-2">
+            {% for course in profile.education.relevant_courses %}
+              <span class="skill-chip">{{ course }}</span>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="content-card reveal h-100" data-reveal="fade-up" data-reveal-delay="100">
+        <h2 class="section-title">Experience</h2>
+        {% for item in profile.experience %}
+          <div class="timeline-entry mt-4">
+            <div class="d-flex justify-content-between flex-wrap gap-2">
+              <h3 class="h5 mb-0">{{ item.title }} · {{ item.company }}</h3>
+              <span class="badge text-bg-light">{{ item.period }}</span>
+            </div>
+            <ul class="custom-list mt-3 mb-3">
+              {% for bullet in item.bullets %}
+                <li>{{ bullet }}</li>
+              {% endfor %}
+            </ul>
+            {% if item.repository %}
+              <a href="{{ item.repository }}" target="_blank" rel="noreferrer" class="btn btn-outline-dark btn-sm">Repository</a>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="content-card reveal mb-4" data-reveal="fade-up">
+    <div class="d-flex justify-content-between align-items-start flex-wrap gap-3">
+      <div>
+        <span class="eyebrow">Projects</span>
+        <h2 class="section-title mt-3">Project highlights</h2>
+      </div>
+      <a href="{{ url_for('main.projects') }}" class="btn btn-outline-dark">Open project gallery</a>
+    </div>
+    <div class="row g-4 mt-1">
+      {% for project in projects %}
+        <div class="col-lg-6">
+          <div class="project-card h-100">
+            <span class="project-type">{{ project.project_type }}</span>
+            <h3 class="h4 mt-3">{{ project.title }}</h3>
+            <p class="text-secondary">{{ project.short_description }}</p>
+            <div class="d-flex flex-wrap gap-2 mb-3">
+              {% for tech in project.stack_items()[:5] %}
+                <span class="skill-chip">{{ tech }}</span>
+              {% endfor %}
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+              <a href="{{ url_for('main.project_detail', project_id=project.id) }}" class="btn btn-sm btn-brand">View details</a>
+              {% if project.github_url %}
+                <a href="{{ project.github_url }}" target="_blank" rel="noreferrer" class="btn btn-sm btn-outline-dark">GitHub</a>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="row g-4">
+    <div class="col-lg-7">
+      <div class="content-card reveal h-100" data-reveal="fade-up">
+        <h2 class="section-title">Skills snapshot</h2>
+        <div class="d-flex flex-wrap gap-2 mt-4">
+          {% for group in [profile.skills.programming, profile.skills.backend, profile.skills.ai_ml, profile.skills.cloud] %}
+            {% for item in group[:4] %}
+              <span class="skill-chip">{{ item }}</span>
+            {% endfor %}
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-5">
+      <div class="content-card reveal h-100" data-reveal="fade-up" data-reveal-delay="100">
+        <h2 class="section-title">Contact</h2>
+        <div class="contact-list mt-4">
+          <a href="mailto:{{ profile.email }}" class="contact-link">Email: {{ profile.email }}</a>
+          <a href="tel:{{ profile.phone | replace(' ', '') }}" class="contact-link">Phone: {{ profile.phone }}</a>
+          <a href="{{ profile.linkedin }}" target="_blank" rel="noreferrer" class="contact-link">LinkedIn</a>
+          <a href="{{ profile.github }}" target="_blank" rel="noreferrer" class="contact-link">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+{% endblock %}

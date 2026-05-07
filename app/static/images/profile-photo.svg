@@ -1,0 +1,21 @@
+<svg width="960" height="1080" viewBox="0 0 960 1080" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="960" height="1080" rx="72" fill="#F8F3E9"/>
+  <circle cx="734" cy="210" r="150" fill="#D7F2EE"/>
+  <circle cx="220" cy="860" r="180" fill="#FFD6C7"/>
+  <rect x="88" y="88" width="784" height="904" rx="52" fill="#FFFFFF"/>
+  <rect x="88" y="88" width="784" height="904" rx="52" fill="url(#paint0_linear)"/>
+  <rect x="145" y="138" width="670" height="120" rx="28" fill="#F3FBFB"/>
+  <text x="480" y="214" text-anchor="middle" fill="#155264" font-family="Arial, sans-serif" font-size="46" font-weight="700">Hafzan Ahamed</text>
+  <circle cx="480" cy="410" r="170" fill="#155264"/>
+  <path d="M345 780C345 686.112 421.112 610 515 610H445C538.888 610 615 686.112 615 780V846H345V780Z" fill="#17323A"/>
+  <path d="M392 390C392 337.532 434.532 295 487 295C539.468 295 582 337.532 582 390V446C582 498.468 539.468 541 487 541C434.532 541 392 498.468 392 446V390Z" fill="#F3C7B1"/>
+  <path d="M382 380C382 294.948 450.948 226 536 226H561C626.17 226 679 278.83 679 344V416H608V380C608 338.026 573.974 304 532 304H484C428.772 304 384 348.772 384 404V416H382V380Z" fill="#22343B"/>
+  <path d="M320 846H640C706.274 846 760 899.726 760 966V980H200V966C200 899.726 253.726 846 320 846Z" fill="#155264"/>
+  <text x="480" y="916" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="34" font-weight="700">Backend Developer Portfolio</text>
+  <defs>
+    <linearGradient id="paint0_linear" x1="140" y1="104" x2="821" y2="964" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#EAF8F5"/>
+      <stop offset="1" stop-color="#FFF1EB"/>
+    </linearGradient>
+  </defs>
+</svg>

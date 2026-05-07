@@ -1,0 +1,107 @@
+{% extends 'base.html' %}
+
+{% block title %}Contact | {{ site_profile.name }}{% endblock %}
+
+{% block content %}
+  <section class="page-header reveal mb-5" data-reveal="fade-up">
+    <span class="eyebrow">Contact</span>
+    <h1 class="display-5 fw-bold mt-3">Reach out for software engineering, AI/ML, full-stack, or collaborative product work.</h1>
+    <p class="lead text-secondary mt-3">
+      The form now includes stronger validation, CSRF protection, spam filtering, and submission cooldown handling on the backend.
+    </p>
+  </section>
+
+  <section class="row g-4">
+    <div class="col-lg-5">
+      <div class="content-card reveal h-100" data-reveal="fade-up">
+        <h2 class="section-title">Direct contact</h2>
+        <div class="contact-list mt-4">
+          <a href="mailto:{{ profile.email }}" class="contact-link">Email: {{ profile.email }}</a>
+          <a href="tel:{{ profile.phone | replace(' ', '') }}" class="contact-link">Phone: {{ profile.phone }}</a>
+          <a href="{{ profile.linkedin }}" target="_blank" rel="noreferrer" class="contact-link">LinkedIn</a>
+          <a href="{{ profile.github }}" target="_blank" rel="noreferrer" class="contact-link">GitHub</a>
+          <a href="{{ url_for('main.resume') }}" class="contact-link">Resume Page</a>
+          <a href="{{ url_for('static', filename='docs/hafzan-ahamed-resume.pdf') }}" target="_blank" rel="noreferrer" class="contact-link">Download Resume</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-7">
+      <div class="content-card reveal" data-reveal="fade-up" data-reveal-delay="120">
+        <form method="post" novalidate data-contact-form>
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+          <input type="text" name="website" value="{{ form_data.website }}" class="visually-hidden" tabindex="-1" autocomplete="off" />
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label for="name" class="form-label">Name</label>
+              <input
+                type="text"
+                class="form-control interactive-field"
+                id="name"
+                name="name"
+                value="{{ form_data.name }}"
+                maxlength="120"
+                required
+              />
+            </div>
+            <div class="col-md-6">
+              <label for="email" class="form-label">Email</label>
+              <input
+                type="email"
+                class="form-control interactive-field"
+                id="email"
+                name="email"
+                value="{{ form_data.email }}"
+                maxlength="255"
+                required
+              />
+            </div>
+            <div class="col-md-6">
+              <label for="subject" class="form-label">Subject</label>
+              <input
+                type="text"
+                class="form-control interactive-field"
+                id="subject"
+                name="subject"
+                value="{{ form_data.subject }}"
+                maxlength="120"
+                required
+              />
+            </div>
+            <div class="col-md-6">
+              <label for="company" class="form-label">Company / Organization</label>
+              <input
+                type="text"
+                class="form-control interactive-field"
+                id="company"
+                name="company"
+                value="{{ form_data.company }}"
+                maxlength="120"
+              />
+            </div>
+            <div class="col-12">
+              <label for="message" class="form-label">Message</label>
+              <textarea
+                class="form-control interactive-field"
+                id="message"
+                name="message"
+                rows="8"
+                maxlength="2000"
+                required
+              >{{ form_data.message }}</textarea>
+            </div>
+            <div class="col-12 d-flex flex-wrap gap-3 align-items-center">
+              <button type="submit" class="btn btn-brand submit-button" data-submit-button>
+                <span class="submit-label">Submit message</span>
+                <span class="submit-dots" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </span>
+              </button>
+              <span class="text-secondary small form-helper">Validation, database persistence, optional email delivery, and spam prevention are enabled.</span>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+{% endblock %}

@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+
+{% block title %}Skills | {{ site_profile.name }}{% endblock %}
+
+{% block content %}
+  <section class="page-header reveal mb-5" data-reveal="fade-up">
+    <span class="eyebrow">Skills</span>
+    <h1 class="display-5 fw-bold mt-3">Programming, AI/ML, full-stack engineering, cloud, and delivery tooling.</h1>
+    <p class="lead text-secondary mt-3">
+      This stack comes directly from the current CV and covers the technologies I use across academic work, internship delivery, and self-driven engineering projects.
+    </p>
+  </section>
+
+  <section class="row g-4">
+    <div class="col-lg-6">
+      <div class="content-card reveal h-100" data-reveal="fade-up">
+        <h2 class="section-title">Programming languages</h2>
+        <div class="d-flex flex-wrap gap-2 mt-4">
+          {% for item in profile.skills.programming %}
+            <span class="skill-chip">{{ item }}</span>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="content-card reveal h-100" data-reveal="fade-up" data-reveal-delay="100">
+        <h2 class="section-title">Frontend and mobile</h2>
+        <div class="d-flex flex-wrap gap-2 mt-4">
+          {% for item in profile.skills.frontend %}
+            <span class="skill-chip">{{ item }}</span>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="content-card reveal h-100" data-reveal="fade-up">
+        <h2 class="section-title">Backend and APIs</h2>
+        <div class="d-flex flex-wrap gap-2 mt-4">
+          {% for item in profile.skills.backend %}
+            <span class="skill-chip">{{ item }}</span>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="content-card reveal h-100" data-reveal="fade-up" data-reveal-delay="100">
+        <h2 class="section-title">Databases</h2>
+        <div class="d-flex flex-wrap gap-2 mt-4">
+          {% for item in profile.skills.databases %}
+            <span class="skill-chip">{{ item }}</span>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="content-card reveal h-100" data-reveal="fade-up">
+        <h2 class="section-title">AI and machine learning</h2>
+        <div class="d-flex flex-wrap gap-2 mt-4">
+          {% for item in profile.skills.ai_ml %}
+            <span class="skill-chip">{{ item }}</span>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="content-card reveal h-100" data-reveal="fade-up" data-reveal-delay="100">
+        <h2 class="section-title">Data science and analytics</h2>
+        <div class="d-flex flex-wrap gap-2 mt-4">
+          {% for item in profile.skills.data_science %}
+            <span class="skill-chip">{{ item }}</span>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="content-card reveal h-100" data-reveal="fade-up">
+        <h2 class="section-title">Cloud and DevOps</h2>
+        <div class="d-flex flex-wrap gap-2 mt-4">
+          {% for item in profile.skills.cloud %}
+            <span class="skill-chip skill-chip-alt">{{ item }}</span>
+          {% endfor %}
+          {% for item in profile.skills.devops %}
+            <span class="skill-chip skill-chip-alt">{{ item }}</span>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="content-card reveal h-100" data-reveal="fade-up" data-reveal-delay="100">
+        <h2 class="section-title">Tools and testing</h2>
+        <div class="d-flex flex-wrap gap-2 mt-4">
+          {% for item in profile.skills.tools %}
+            <span class="skill-chip">{{ item }}</span>
+          {% endfor %}
+          {% for item in profile.skills.testing %}
+            <span class="skill-chip skill-chip-alt">{{ item }}</span>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </section>
+{% endblock %}

@@ -1,0 +1,123 @@
+{% extends 'base.html' %}
+
+{% block title %}About | {{ site_profile.name }}{% endblock %}
+
+{% block content %}
+  <section class="page-header reveal mb-5" data-reveal="fade-up">
+    <span class="eyebrow">About</span>
+    <h1 class="display-5 fw-bold mt-3">Professional summary, education, experience, and working style.</h1>
+    <p class="lead text-secondary mt-3">
+      This page mirrors the current CV with academic background, internship experience, project work, and the strengths that shape how I build software.
+    </p>
+  </section>
+
+  <section class="row g-4 mb-4">
+    <div class="col-lg-6">
+      <div class="content-card reveal h-100" data-reveal="fade-up">
+        <h2 class="section-title">Education</h2>
+        <div class="timeline-entry mt-4">
+          <h3 class="h5 mb-1">{{ profile.education.institution }}</h3>
+          <p class="mb-1">{{ profile.education.degree }}</p>
+          <p class="text-secondary mb-0">{{ profile.education.period }}</p>
+          <p class="text-secondary mb-2 mt-3">Relevant coursework</p>
+          <div class="d-flex flex-wrap gap-2">
+            {% for course in profile.education.relevant_courses %}
+              <span class="skill-chip">{{ course }}</span>
+            {% endfor %}
+          </div>
+          <p class="text-secondary mb-0 mt-4"><strong>Final year project:</strong> {{ profile.education.final_project }}</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="content-card reveal h-100" data-reveal="fade-up" data-reveal-delay="120">
+        <h2 class="section-title">Professional experience</h2>
+        {% for item in profile.experience %}
+          <div class="timeline-entry mt-4">
+            <div class="d-flex justify-content-between flex-wrap gap-2">
+              <h3 class="h5 mb-0">{{ item.title }}{% if item.company %} · {{ item.company }}{% endif %}</h3>
+              <span class="badge text-bg-light">{{ item.period }}</span>
+            </div>
+            <p class="text-secondary mt-2 mb-3">{{ item.description }}</p>
+            <ul class="custom-list mb-3">
+              {% for bullet in item.bullets %}
+                <li>{{ bullet }}</li>
+              {% endfor %}
+            </ul>
+            {% if item.repository %}
+              <a href="{{ item.repository }}" target="_blank" rel="noreferrer" class="btn btn-outline-dark btn-sm">Repository</a>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="row g-4 mb-4">
+    <div class="col-lg-6">
+      <div class="content-card reveal h-100" data-reveal="fade-up">
+        <h2 class="section-title">Project experience</h2>
+        {% for project in profile.project_experience %}
+          <div class="timeline-entry mt-4">
+            <div class="d-flex justify-content-between flex-wrap gap-2">
+              <h3 class="h5 mb-0">{{ project.title }}</h3>
+              <span class="badge text-bg-light">{{ project.type }}</span>
+            </div>
+            <p class="text-secondary mb-2 mt-2">{{ project.role }}</p>
+            <p class="text-secondary mb-3">{{ project.description }}</p>
+            <ul class="custom-list mb-3">
+              {% for bullet in project.bullets %}
+                <li>{{ bullet }}</li>
+              {% endfor %}
+            </ul>
+            <div class="d-flex flex-wrap gap-2 mb-3">
+              {% for tech in project.technologies %}
+                <span class="skill-chip">{{ tech }}</span>
+              {% endfor %}
+            </div>
+            {% if project.repository %}
+              <a href="{{ project.repository }}" target="_blank" rel="noreferrer" class="btn btn-outline-dark btn-sm">Repository</a>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="content-card reveal h-100" data-reveal="fade-up" data-reveal-delay="120">
+        <h2 class="section-title">Languages and strengths</h2>
+        <p class="text-secondary mt-4 mb-2">Languages</p>
+        <ul class="custom-list mb-4">
+          {% for item in profile.languages %}
+            <li>{{ item }}</li>
+          {% endfor %}
+        </ul>
+        <p class="text-secondary mb-2">Soft skills</p>
+        <div class="d-flex flex-wrap gap-2">
+          {% for item in profile.soft_skills %}
+            <span class="skill-chip skill-chip-alt">{{ item }}</span>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="row g-4">
+    <div class="col-lg-6">
+      <div class="content-card reveal h-100" data-reveal="fade-up">
+        <h2 class="section-title">Contributions</h2>
+        <ul class="custom-list mt-4 mb-0">
+          {% for item in profile.contributions %}
+            <li>{{ item }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="content-card reveal h-100" data-reveal="fade-up" data-reveal-delay="120">
+        <h2 class="section-title">Career direction</h2>
+        <p class="section-copy mt-4">{{ profile.career_goals }}</p>
+        <p class="availability-note mb-0 mt-4">{{ profile.availability }}</p>
+      </div>
+    </div>
+  </section>
+{% endblock %}

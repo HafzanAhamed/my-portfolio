@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ project.title }} | {{ site_profile.name }}{% endblock %}
+
+{% block content %}
+  <section class="page-header reveal mb-5" data-reveal="fade-up">
+    <span class="eyebrow">{{ project.project_type }}</span>
+    <h1 class="display-5 fw-bold mt-3">{{ project.title }}</h1>
+    <p class="lead text-secondary mt-3">{{ project.long_description }}</p>
+    <div class="d-flex flex-wrap gap-2 mt-4">
+      <a href="{{ url_for('main.projects') }}" class="btn btn-outline-dark">Back to projects</a>
+      {% if project.github_url %}
+        <a href="{{ project.github_url }}" target="_blank" rel="noreferrer" class="btn btn-brand">Open GitHub</a>
+      {% endif %}
+      {% if project.live_url %}
+        <a href="{{ project.live_url }}" target="_blank" rel="noreferrer" class="btn btn-outline-dark">Live demo</a>
+      {% endif %}
+    </div>
+  </section>
+
+  <section class="row g-4 mb-4">
+    <div class="col-lg-8">
+      <div class="content-card reveal h-100" data-reveal="fade-up">
+        <h2 class="section-title">Technical stack</h2>
+        <div class="d-flex flex-wrap gap-2 mt-4">
+          {% for tech in project.stack_items() %}
+            <span class="skill-chip">{{ tech }}</span>
+          {% endfor %}
+        </div>
+
+        {% if project_context %}
+          <div class="timeline-entry mt-4">
+            <h3 class="h5 mb-2">{{ project_context.role }}</h3>
+            <p class="text-secondary mb-3">{{ project_context.description }}</p>
+            <ul class="custom-list mb-0">
+              {% for bullet in project_context.bullets %}
+                <li>{{ bullet }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div class="content-card reveal h-100" data-reveal="fade-up" data-reveal-delay="100">
+        <h2 class="section-title">Project snapshot</h2>
+        {% if project_meta.status %}
+          <p class="availability-note mt-4">{{ project_meta.status }}</p>
+        {% endif %}
+        {% if project_meta.outcome %}
+          <p class="section-copy mt-4">{{ project_meta.outcome }}</p>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+
+  {% if project_meta.highlights %}
+    <section class="content-card reveal mb-4" data-reveal="fade-up">
+      <h2 class="section-title">Highlights</h2>
+      <ul class="custom-list mt-4 mb-0">
+        {% for item in project_meta.highlights %}
+          <li>{{ item }}</li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+
+  {% if related_projects %}
+    <section class="content-card reveal" data-reveal="fade-up">
+      <div class="d-flex justify-content-between align-items-start flex-wrap gap-3">
+        <div>
+          <span class="eyebrow">More work</span>
+          <h2 class="section-title mt-3">Related projects</h2>
+        </div>
+        <a href="{{ url_for('main.projects') }}" class="btn btn-outline-dark">View all</a>
+      </div>
+      <div class="row g-4 mt-1">
+        {% for item in related_projects %}
+          <div class="col-lg-4">
+            <div class="project-card h-100">
+              <span class="project-type">{{ item.project_type }}</span>
+              <h3 class="h5 mt-3">{{ item.title }}</h3>
+              <p class="text-secondary">{{ item.short_description }}</p>
+              <a href="{{ url_for('main.project_detail', project_id=item.id) }}" class="btn btn-sm btn-brand">View details</a>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
+{% endblock %}
