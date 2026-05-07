@@ -10,11 +10,23 @@ from .extensions import db
 from .seed import PROFILE, sync_projects
 
 
+def ensure_database_storage(app):
+    database_uri = app.config.get('SQLALCHEMY_DATABASE_URI', '')
+
+    if not database_uri.startswith('sqlite:///') or database_uri == 'sqlite:///:memory:':
+        return
+
+    sqlite_path = database_uri.removeprefix('sqlite:///')
+    if sqlite_path == '/tmp/portfolio.db':
+        return
+
+    Path(sqlite_path).parent.mkdir(parents=True, exist_ok=True)
+
+
 def create_app(config_class=Config):
     app = Flask(__name__, instance_relative_config=True)
     app.config.from_object(config_class)
-
-    Path(app.instance_path).mkdir(parents=True, exist_ok=True)
+    ensure_database_storage(app)
 
     db.init_app(app)
 

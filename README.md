@@ -272,6 +272,35 @@ DATABASE_URL=your-production-database-url
 
 3. Deploy using Git or GitHub integration.
 
+### Vercel
+
+This repository can be deployed to Vercel as a Python Flask app. The repo already includes [`vercel.json`](/C:/Users/Hafzan/OneDrive/Desktop/Portfolio/vercel.json) and [`api/index.py`](/C:/Users/Hafzan/OneDrive/Desktop/Portfolio/api/index.py) for routing all requests into the Flask application.
+
+1. Push the repository to GitHub.
+2. In Vercel, choose **Add New Project** and import `HafzanAhamed/my-portfolio`.
+3. Leave the framework as auto-detected and deploy.
+4. Set these environment variables in the Vercel project settings before promoting to production:
+
+```text
+SECRET_KEY=your-production-secret
+DATABASE_URL=your-postgres-connection-string
+SMTP_SERVER=smtp.gmail.com
+SMTP_PORT=465
+SMTP_USERNAME=yourgmail@gmail.com
+SMTP_PASSWORD=your-gmail-app-password
+CONTACT_TO_EMAIL=yourgmail@gmail.com
+CONTACT_SENDER_NAME=Hafzan Portfolio
+ADMIN_USERNAME=admin
+ADMIN_PASSWORD=choose-a-strong-password
+```
+
+Notes:
+
+- If you do not set `DATABASE_URL`, the app falls back to `/tmp/portfolio.db` on Vercel. That works for previewing the site, but project edits, admin changes, and contact submissions will not persist across function restarts.
+- For production, use a managed PostgreSQL database such as Vercel Postgres, Neon, Supabase, or any other hosted PostgreSQL provider.
+- The Flask app is served through a single Python function, so all page routes and `/api/projects` continue to work through the same deployment.
+- Static files remain inside the Flask app, which is acceptable for this project, though a future optimization would be moving public assets to `public/` for CDN delivery.
+
 ## Architecture Notes
 
 - `app.py` is the entry point
